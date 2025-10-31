@@ -16,8 +16,6 @@ patat:
     eval:
         python-exec:
           command: python3
-    images:
-        backend: auto
 ---
 
 # MAC0110 LM Noturno - Aula do dia 31/10/2025 (parte 1)
