@@ -352,6 +352,10 @@ print(media_preco_kg)
 tamanho = len(dataframe)
 primeiras_10_entradas = dataframe.head(10)
 copia = dataframe.copy()
+lido_de_arquivo = pd.read_csv("caminho/para/arquivo.csv")
+lido_de_URL = pd.read_csv("https://url.com.br")
+lido_definindo_indice = pd.read_csv("com_indice.csv", index_col="id")
+salvo_em_arquivo = pd.read_csv("em_arquivo.csv")
 ```
 
 # Pausa de 5 minutos!
