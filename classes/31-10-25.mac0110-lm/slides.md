@@ -11,54 +11,116 @@ abstract: |
 patat:
     slidelevel: 1
     margins:
-        top: auto
         left: auto
         right: auto
+    eval:
+        python-exec:
+          command: python3
+    images:
+        backend: auto
 ---
+
+<!--config:
+margins:
+  top: auto
+-->
+
+# [MAC0110 LM Noturno] Aula do dia 31/10/2025
 
 # Dicionários
 
-## O que são dicionários?
+## O que é um dicionário?
+
 
 * Estrutura de dados, ou seja, serve para guardarmos dados
-* Objetivo de dar _nomes/rótulos_ para os dados
-* Se você sabe o _nome/rótulo_ do dado, é fácil recuperá-lo
-* O _nome/rótulo_ é chamado de **chave** e o dado é chamado de **valor**
+* Objetivo de dar _rótulos_ para os dados
+* Se você sabe o _rótulo_ do dado, é fácil recuperá-lo
+* O _rótulo_ é chamado de **chave**
+* Para nós, **chaves** são strings
+* Valores podem ser de qualquer outro tipo
 
-## Formato de um dicionário em Python
+## Criando um dicionário em Python
 
 ```python
-valor1 = 1
-valor2 = "sou-uma-string"
-valor3 = ["sou", "uma", "lista"]
-
-dicionario = {
+dict = {
   "chave1": valor1,
   "chave2": valor2,
   "chave3": valor3
 }
 ```
 
-## Como recuperar valores de um dicionário
+## Criando um dicionário em Python
 
-Considere o dicionário `aluno` abaixo:
+```{.python .python-exec}
+valor1 = 1
+valor2 = "sou-uma-string"
+valor3 = ["sou", "uma", "lista"]
 
-```python
-aluno = {
-  "idade": 15,
-  "nome": "Mac",
-  "sobrenome": "Cento-e-Dez"
+dict = {
+  "chave1": valor1,
+  "chave2": valor2,
+  "chave3": valor3,
 }
+
+print(dict)
 ```
 
-Sabendo que a **chave** da idade do aluno é `idade`, recuperamos este **valor** com
+## Acessando valores de um dicionário
+
+_"Coisa, me dê o valor do **atributo** com esse nome"_
 
 ```python
+valor = coisa["atributo"]
+```
+
+## Acessando valores de um dicionário
+
+```{.python .python-exec}
+aluno = { "idade": 15, "nome": "Mac", "sobrenome": "Cento-e-Dez" }
+
+nome_aluno = aluno["nome"]
+sobrenome_aluno = aluno["sobrenome"]
 idade_aluno = aluno["idade"]
-print(idade_aluno)
-# 15
+
+print(f'{nome_aluno} {sobrenome_aluno} tem {idade_aluno} anos')
+```
+
+## Modificando valores de um dicionário
+
+_"Coisa, troque o **atributo** com esse nome para esse valor"_
+
+```python
+ coisa["atributo"] = valor
+```
+
+## Modificando valores de um dicionário
+
+```{.python .python-exec}
+aluno = { "idade": 15, "nome": "Mac", "sobrenome": "Cento-e-Dez" }
+
+aluno["nome"] = "Leonhard"
+aluno["sobrenome"] = "Euler"
+nome_aluno = aluno["nome"]
+sobrenome_aluno = aluno["sobrenome"]
+
+print(f'{nome_aluno} {sobrenome_aluno}')
+```
+
+## Adicionando valores em um dicionário que já existe
+
+Igual a modificar valores
+
+```{.python .python-exec}
+aluno = { "idade": 15, "nome": "Mac", "sobrenome": "Cento-e-Dez" }
+
+aluno["eh_da_lic"] = True
+aluno_eh_da_lic = aluno["eh_da_lic"]
+
+print(f'Aluno é da LM: {aluno_eh_da_lic}')
 ```
 
 ## Comparação com listas
 
-jeij
+_Listas_: Acesso/modificação de valores usando o **índice**
+_Dicionários_: Acesso/modificação de valores usando a **chave**
+
