@@ -353,3 +353,7 @@ tamanho = len(dataframe)
 primeiras_10_entradas = dataframe.head(10)
 copia = dataframe.copy()
 ```
+
+# Pausa de 5 minutos!
+
+# Exercício
