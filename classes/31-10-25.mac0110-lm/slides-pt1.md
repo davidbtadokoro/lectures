@@ -15,7 +15,7 @@ patat:
         right: auto
     eval:
         python-exec:
-          command: python3
+            command: python3
 ---
 
 # MAC0110 LM Noturno - Aula do dia 31/10/2025 (parte 1)
@@ -349,15 +349,189 @@ print(media_preco_kg)
 ## Sempre bom lembrar
 
 ```python
+# Número de entradas em um DataFrame
 tamanho = len(dataframe)
+# Mostrar as primeiras N entradas de um DataFrame
 primeiras_10_entradas = dataframe.head(10)
+# Criar uma cópia de um DataFrame
 copia = dataframe.copy()
+# Ler um DataFrame de um arquivo
 lido_de_arquivo = pd.read_csv("caminho/para/arquivo.csv")
+# Ler um DataFrame de uma URL
 lido_de_URL = pd.read_csv("https://url.com.br")
+# Ler um DataFrame indicando qual coluna usar como índice
 lido_definindo_indice = pd.read_csv("com_indice.csv", index_col="id")
+# Salvar um DataFrame para um arquivo
 salvo_em_arquivo = pd.read_csv("em_arquivo.csv")
 ```
 
 # Pausa de 5 minutos!
 
-# Exercício
+## Preparem-se para os exercícios!
+
+1. No moodle, baixe o arquivo `catalogo_plantas.csv`
+2. No moodle, abra o Google Colab `todo`
+3. No Colab, carregue o arquivo `catalogo_plantas.csv`:
+    1. Na aba lateral, clique em _Arquivos_ 
+    2. Na aba lateral, clique em _Fazer upload
+    para o armazenamento da sessão_ 
+    3. Selecione o arquivo `catalogo_plantas.csv`
+4. Rode a primeira célula do Colab, que deve
+imprimir as primeiras entradas do catálogo
+
+# Exercícios
+
+## 1. Mostre as primeiras 30 entradas do catálogo
+
+. . .
+
+Gabarito:
+
+```python
+primeiras_5_entradas = catalogo_plantas.head(5)
+display(primeiras_5_entradas)
+```
+
+## 2. Mostre a: altura máxima, soma total da massa, mediana da temperatura e média da umidade
+
+. . .
+
+Gabarito:
+
+```python
+altura_max = catalogo_plantas["altura"].max()
+massa_total = catalogo_plantas["massa"].sum()
+mediana_temperatura = catalogo_plantas["temperatura"].median()
+umidade_media = catalogo_plantas["umidade"].mean()
+n_entradas = len(catalogo_plantas)
+
+print(altura_max)
+print(massa_total)
+print(mediana_temperatura)
+print(umidade_media)
+print(n_entradas)
+```
+
+## 3. Imprima dados da 8-ésima entrada
+
+Use o formato:
+
+`Espécie <especie> tem <altura>cm e precisa de <temperatura>C em média`
+
+. . .
+
+Gabarito:
+
+```python
+oitava_entrada = catalogo_plantas.loc[8]
+
+especie = oitava_entrada["especie"]
+altura = oitava_entrada["altura"]
+temperatura = oitava_entrada["temperatura"]
+
+print(f"Espécie {especie} tem {altura}cm e precisa de {temperatura} em média")
+```
+
+## ***4. Filtre apenas as espécies que tem umidade relativa média menor ou igual que 50***
+
+. . .
+
+Gabarito:
+
+```python
+filtro = catalogo_plantas["umidade"] <= 50
+
+catalogo_plantas_xerofitas = catalogo_plantas[filtro]
+
+display(catalogo_plantas_xerofitas)
+```
+
+## 5. Copie o catálogo e adicione a coluna para o IMC com nome `imc` e valor -1 p/ todos
+
+**Aviso:** IMC é um índice para pessoas e não para plantas 🙃
+
+. . .
+
+Gabarito:
+
+```python
+catalogo_plantas_imc = catalogo_plantas.copy()
+catalogo_plantas_imc["imc"] = -1
+
+display(catalogo_plantas_imc)
+```
+
+## 6. Preencha a coluna IMC do novo catálogo com o valor correto para cada entrada
+
+Use a fórmula:
+
+$$IMC = massa em kg / (altura em m)^2$$
+
+. . .
+
+Gabarito:
+
+```python
+for i in range(len(catalogo_plantas_imc)):
+    massa_g = catalogo_plantas_imc.loc[i, "massa"]
+    altura_cm = catalogo_plantas_imc.loc[i, "altura"]
+    imc = (massa_g * 10**(-3)) / (altura_cm * 10**(-2))**2
+    catalogo_plantas_imc.loc[i, "imc"] = imc
+
+display(catalogo_plantas_imc)
+```
+
+## 7. Salve o novo catálogo com IMC com o nome `catalogo_plantas_imc.csv`
+
+. . .
+
+Gabarito:
+
+```python
+catalogo_plantas.to_csv("catalogo_plantas_atualizado.csv")
+```
+
+## (Desafio) 8. Laços encaixados com `pandas`
+
+Para a lista de listas de IDs abaixo, imprima, **para cada lista de IDs**, se a
+temperatura da planta na posição 1 é maior que o da posição 0, se a temperatura
+da planta na posição 0 é maior que o da posição 1, e assim por diante.
+
+Output esperado:
+
+```
+Lista 0 [4, 7, 22, 39]:
+- Temp ID 7 < Temp ID 4
+- Temp ID 22 > Temp ID 7
+- Temp ID 39 < Temp ID 22
+Lista 1 [39, 1, 2]:
+- Temp ID 1 < Temp ID 39
+- Temp ID 2 > Temp ID 1
+Lista 2 [34, 23, 12, 18]:
+- Temp ID 23 > Temp ID 34
+- Temp ID 12 < Temp ID 23
+- Temp ID 18 < Temp ID 12
+```
+
+## (Desafio) 8. Laços encaixados com `pandas`
+
+Gabarito:
+
+```python
+for i in range(len(lista_de_listas_ids)):
+    lista_ids = lista_de_listas_ids[i]
+    print(f"Lista {i} {lista_ids}:")
+
+    for j in range(1, len(lista_ids)):
+        id_x = lista_ids[j-1]
+        id_y = lista_ids[j]
+        temperatura_x = catalogo_plantas.loc[id_x, "temperatura"]
+        temperatura_y = catalogo_plantas.loc[id_y, "temperatura"]
+
+        if temperatura_y > temperatura_x:
+            print(f"- Temp ID {id_y} > Temp ID {id_x}")
+        else:
+            print(f"- Temp ID {id_y} < Temp ID {id_x}")
+```
+
+# Obrigado! Seguimos para a parte 2!

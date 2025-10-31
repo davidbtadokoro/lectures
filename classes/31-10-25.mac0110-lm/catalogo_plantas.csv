@@ -1,0 +1,48 @@
+# Colunas:
+#   id: ID da espécie (int)
+#   especie: Nome da especie (string)
+#   altura: Altura média da espécia em cm (float)
+#   massa: Massa média da espécia em g (float)
+#   temperatura: Temperatura ideal média da espécia em C (float)
+#   umidade: Umidade relativa ideal média da espécia em porcentagem (float)
+id,especie,altura,massa,temperatura,umidade
+0,aloe-vera,51.0,393.8,28.9,54.2
+1,orchis-alba,43.3,337.1,21.0,41.8
+2,cactos-miniatus,52.8,308.4,22.9,70.5
+3,aloe-vera,63.3,289.9,27.1,65.1
+4,rosa-rubra,42.2,172.1,20.7,42.6
+5,mentha-spicata,42.2,248.0,18.9,53.9
+6,strelitzia-reginae,64.0,273.9,21.5,85.4
+7,orchis-lilas,54.2,425.7,19.9,52.0
+8,begonia-rubra,39.4,354.4,29.2,47.2
+9,peperomia-obtusifolia,51.5,143.7,27.7,64.5
+10,begonia-alba,39.4,352.4,25.6,89.3
+11,peperomia-obtusifolia,39.4,281.5,28.5,52.1
+12,dieffenbachia-seguine,47.9,252.3,27.6,73.6
+13,cactos-columnaris,22.0,381.2,20.2,78.1
+14,rosa-aurora,24.3,423.1,28.7,51.9
+15,calathea-ornata,38.3,413.1,24.5,76.4
+16,rosa-alba,32.8,236.1,27.7,58.4
+17,begonia-alba,48.8,289.1,28.8,71.6
+18,epipremnum-aureum,34.1,353.1,21.8,71.7
+19,rosa-rubra,28.1,417.6,19.3,66.8
+20,sansevieria-trifasciata,62.6,272.1,20.7,44.5
+21,mentha-spicata,42.3,301.4,23.1,81.8
+22,aglaonema-pictum,45.8,209.4,27.8,56.0
+23,begonia-alba,27.9,200.4,28.3,49.3
+24,zamioculcas-zamiifolia,38.5,401.3,18.1,42.0
+25,peperomia-obtusifolia,46.3,455.6,24.1,69.5
+26,tulipa-amarilla,31.2,312.8,23.0,73.9
+27,cactos-columnaris,49.5,420.4,20.7,40.8
+28,philodendron-scandens,37.8,356.2,19.4,65.6
+29,peperomia-obtusifolia,41.5,255.5,22.1,51.3
+30,lavandula-dentata,37.8,356.1,29.3,72.3
+31,cactos-columnaris,67.2,473.8,21.9,48.7
+32,peperomia-obtusifolia,44.8,316.4,24.2,74.5
+33,chlorophytum-comosum,32.3,476.5,26.4,59.3
+34,epipremnum-aureum,54.9,58.0,22.4,86.8
+35,orchis-lilas,30.3,402.2,29.7,46.9
+36,ficus-elastica,47.5,328.7,29.5,57.1
+37,tulipa-azul,21.5,290.1,21.0,45.7
+38,strelitzia-reginae,29.1,329.2,24.0,86.2
+39,mentha-piperita,47.4,121.2,21.6,83.9
