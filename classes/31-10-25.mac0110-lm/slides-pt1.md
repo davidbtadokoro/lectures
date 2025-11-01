@@ -18,7 +18,7 @@ patat:
             command: python3
 ---
 
-# MAC0110 LM Noturno - Aula do dia 31/10/2025 (parte 1)
+# MAC0110 LM Noturno - Aula do dia 31/10/2025
 
 # Dicionários
 
@@ -362,7 +362,7 @@ lido_de_URL = pd.read_csv("https://url.com.br")
 # Ler um DataFrame indicando qual coluna usar como índice
 lido_definindo_indice = pd.read_csv("com_indice.csv", index_col="id")
 # Salvar um DataFrame para um arquivo
-salvo_em_arquivo = pd.read_csv("em_arquivo.csv")
+salvo_em_arquivo = pd.to_csv("em_arquivo.csv")
 ```
 
 # Pausa de 5 minutos!
@@ -370,7 +370,7 @@ salvo_em_arquivo = pd.read_csv("em_arquivo.csv")
 ## Preparem-se para os exercícios!
 
 1. No moodle, baixe o arquivo `catalogo_plantas.csv`
-2. No moodle, abra o Google Colab `todo`
+2. No moodle, abra o link p/ o Google Colab desta aula
 3. No Colab, carregue o arquivo `catalogo_plantas.csv`:
     1. Na aba lateral, clique em _Arquivos_ 
     2. Na aba lateral, clique em _Fazer upload
@@ -381,7 +381,7 @@ imprimir as primeiras entradas do catálogo
 
 # Exercícios
 
-## 1. Mostre as primeiras 30 entradas do catálogo
+## 1. Mostre as primeiras 5 entradas do catálogo
 
 . . .
 
@@ -423,11 +423,11 @@ Use o formato:
 Gabarito:
 
 ```python
-oitava_entrada = catalogo_plantas.loc[8]
+nona_entrada = catalogo_plantas.loc[8]
 
-especie = oitava_entrada["especie"]
-altura = oitava_entrada["altura"]
-temperatura = oitava_entrada["temperatura"]
+especie = nona_entrada["especie"]
+altura = nona_entrada["altura"]
+temperatura = nona_entrada["temperatura"]
 
 print(f"Espécie {especie} tem {altura}cm e precisa de {temperatura} em média")
 ```
@@ -456,7 +456,7 @@ Gabarito:
 
 ```python
 catalogo_plantas_imc = catalogo_plantas.copy()
-catalogo_plantas_imc["imc"] = -1
+catalogo_plantas_imc["imc"] = -1.0
 
 display(catalogo_plantas_imc)
 ```
